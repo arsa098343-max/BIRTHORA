@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIRTHORA — Pricing &amp; Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#FFF8F0',
+        'soft-pink': '#FFD6E8',
+        'primary-pink': '#FF8FBE',
+        'lavender': '#DCCBFF',
+        'brand-purple': '#7C4DFF',
+        'deep-plum': '#3B214F',
+        'warm-gold': '#FFC46B',
+        'primary': '#7C4DFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8DEFF',
+        'on-primary-container': '#20005F',
+        'secondary': '#FF8FBE',
+        'on-secondary': '#3E0022',
+        'secondary-container': '#FFD6E8',
+        'on-secondary-container': '#3B214F',
+        'tertiary': '#FFC46B',
+        'on-tertiary': '#291800',
+        'tertiary-container': '#FFEEDB',
+        'on-tertiary-container': '#442B00',
+        'surface': '#FFF8F0',
+        'on-surface': '#3B214F',
+        'on-surface-variant': '#6F5384',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFECF2',
+        'surface-container': '#F6EDFF',
+        'surface-container-high': '#E8DEFF',
+        'outline': '#896B9F',
+        'outline-variant': '#E7DFF5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#1F7A53',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'accent': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'accent-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'accent-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'accent-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'confetti-burst': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'confetti-burst': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'confetti-burst': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-surface">
+  <div class="min-h-[1024px] relative overflow-x-hidden bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div class="pointer-events-none absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-soft-pink/45 via-lavender/25 to-surface"></div>
+
+    <!-- Top Navigation (matches HomepageDesktop shell) -->
+    <header class="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="inline-flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-gradient-to-br from-primary-pink via-lavender to-brand-purple flex items-center justify-center shadow-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3.5C12.8 4.8 13.5 5.8 13.5 6.8C13.5 7.6 12.8 8.3 12 8.3C11.2 8.3 10.5 7.6 10.5 6.8C10.5 5.8 11.2 4.8 12 3.5Z" fill="#FFC46B"></path>
+              <rect x="6" y="10" width="12" height="9" rx="3" fill="#FFFFFF"></rect>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface">BIRTHORA</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#templates" class="font-label text-label-lg text-on-surface hover:text-primary">Templates</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface hover:text-primary">How It Works</a>
+          <a href="#pricing" aria-current="page" class="font-label text-label-lg text-primary">Pricing</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#signin" class="font-label text-label-lg text-on-surface hover:text-primary px-gutter-sm py-gutter-xs">Sign in</a>
+          <button type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg shadow-md hover:opacity-95">Create a Surprise</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Heading & Billing Toggle -->
+      <section class="text-center max-w-2xl mx-auto flex flex-col items-center gap-gutter-md">
+        <h1 class="font-display text-display-md text-on-surface">Choose Your Celebration Plan</h1>
+        <p class="font-body text-body-lg text-on-surface-variant">Start free, or upgrade to Premium for unlimited surprises, custom music, and password protection.</p>
+
+        <!-- Monthly / Yearly Toggle -->
+        <div class="inline-flex items-center p-1 rounded-full bg-surface-container border border-outline-variant">
+          <button id="monthlyBtn" type="button" class="px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm">Monthly</button>
+          <button id="yearlyBtn" type="button" class="px-5 py-2 rounded-full text-on-surface font-label text-label-md">Yearly</button>
+        </div>
+      </section>
+
+      <!-- Three Plan Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Free -->
+        <div class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-sm">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Free</h2>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-display text-display-md text-on-surface tabular-nums">$0</span>
+              <span class="font-body text-body-sm text-on-surface-variant">forever</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>3 active surprises</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>5 photos each</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Free templates</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Standard music</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Birthora link</li>
+            </ul>
+          </div>
+          <button type="button" class="w-full rounded-full bg-secondary-container text-on-secondary-container px-6 py-3 font-label text-label-lg">Start Free</button>
+        </div>
+
+        <!-- Premium -->
+        <div class="rounded-lg bg-gradient-to-b from-soft-pink/40 via-surface-container-lowest to-lavender/40 backdrop-blur-md border-2 border-primary p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface">Premium</h2>
+              <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Most Popular</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="premiumPrice" class="font-display text-display-md text-on-surface tabular-nums">$6.99</span>
+              <span id="premiumPeriod" class="font-body text-body-sm text-on-surface-variant">/month</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Unlimited surprises</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>50 photos per surprise</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>All premium templates &amp; themes</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Custom music</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>No watermark</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Password protection</li>
+            </ul>
+          </div>
+          <button type="button" class="w-full rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg shadow-md">Selected for Checkout</button>
+        </div>
+
+        <!-- Pro -->
+        <div class="rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-sm">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Pro</h2>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="proPrice" class="font-display text-display-md text-on-surface tabular-nums">$12.99</span>
+              <span id="proPeriod" class="font-body text-body-sm text-on-surface-variant">/month</span>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Everything in Premium</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Custom domain</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>View analytics</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Priority support</li>
+              <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>Team &amp; event pages</li>
+            </ul>
+          </div>
+          <button type="button" class="w-full rounded-full bg-surface-container text-on-surface border border-outline-variant px-6 py-3 font-label text-label-lg hover:bg-primary-container">Choose Pro</button>
+        </div>
+      </section>
+
+      <!-- Checkout Panel for Premium -->
+      <section class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-outline-variant p-gutter-xl shadow-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Order Summary -->
+        <div class="lg:col-span-5 rounded-lg bg-surface-container-low/70 border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-on-primary-container">Order Summary</span>
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-headline-sm text-on-surface">BIRTHORA Premium</h3>
+              <span id="summaryPrice" class="font-title text-title-lg text-on-surface tabular-nums">$6.99/mo</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Includes unlimited surprises, 50 photos per surprise, all premium themes, custom music, no watermark, and password protection.</p>
+          </div>
+
+          <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-title text-title-md text-on-surface">
+              <span>Total due today</span>
+              <span id="totalDue" class="tabular-nums">$6.99</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Cancel anytime in one click from your dashboard.</p>
+          </div>
+        </div>
+
+        <!-- Card Form (Design Only) -->
+        <form class="lg:col-span-7 flex flex-col gap-gutter-md" onsubmit="return false;">
+          <h3 class="font-headline text-headline-sm text-on-surface">Payment Details</h3>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Email address</span>
+            <input type="email" placeholder="maya@birthora.com" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Card number</span>
+            <input type="text" placeholder="1234 5678 9012 3456" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Expiry date</span>
+              <input type="text" placeholder="MM / YY" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">CVC</span>
+              <input type="text" placeholder="123" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+            </label>
+          </div>
+
+          <button id="payBtn" type="submit" class="w-full rounded-full bg-primary text-on-primary py-3.5 font-label text-label-lg shadow-md hover:opacity-95 mt-gutter-xs">
+            Pay $6.99/month
+          </button>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-xs font-body text-body-sm text-on-surface-variant">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-primary text-title-sm" aria-hidden="true">lock</span>
+              Secure checkout
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-primary text-title-sm" aria-hidden="true">event_available</span>
+              Cancel anytime
+            </span>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var monthlyBtn = document.getElementById('monthlyBtn');
+      var yearlyBtn = document.getElementById('yearlyBtn');
+      var premiumPrice = document.getElementById('premiumPrice');
+      var premiumPeriod = document.getElementById('premiumPeriod');
+      var proPrice = document.getElementById('proPrice');
+      var proPeriod = document.getElementById('proPeriod');
+      var summaryPrice = document.getElementById('summaryPrice');
+      var totalDue = document.getElementById('totalDue');
+      var payBtn = document.getElementById('payBtn');
+
+      monthlyBtn.addEventListener('click', function () {
+        monthlyBtn.className = 'px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm';
+        yearlyBtn.className = 'px-5 py-2 rounded-full text-on-surface font-label text-label-md';
+        premiumPrice.textContent = '$6.99';
+        premiumPeriod.textContent = '/month';
+        proPrice.textContent = '$12.99';
+        proPeriod.textContent = '/month';
+        summaryPrice.textContent = '$6.99/mo';
+        totalDue.textContent = '$6.99';
+        payBtn.textContent = 'Pay $6.99/month';
+      });
+
+      yearlyBtn.addEventListener('click', function () {
+        yearlyBtn.className = 'px-5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm';
+        monthlyBtn.className = 'px-5 py-2 rounded-full text-on-surface font-label text-label-md';
+        premiumPrice.textContent = '$69.99';
+        premiumPeriod.textContent = '/year';
+        proPrice.textContent = '$129.99';
+        proPeriod.textContent = '/year';
+        summaryPrice.textContent = '$69.99/yr';
+        totalDue.textContent = '$69.99';
+        payBtn.textContent = 'Pay $69.99/year';
+      });
+    })();
+  </script>
+
+
+<script>
+document.addEventListener('click',function(e){var t=(e.target.innerText||'').trim().toLowerCase();var map={'create a surprise':'builder.html','explore greetings':'templates.html','templates':'templates.html','pricing':'pricing.html','sign in':'login.html','get started':'login.html','use template':'builder.html','publish':'surprise.html','home':'index.html','dashboard':'dashboard.html'};for(var k in map){if(t===k||t.startsWith(k)){location.href=map[k];break;}}});
+</script></body></html>

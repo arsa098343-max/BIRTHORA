@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIRTHORA — Surprise Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#FFF8F0',
+        'soft-pink': '#FFD6E8',
+        'primary-pink': '#FF8FBE',
+        'lavender': '#DCCBFF',
+        'brand-purple': '#7C4DFF',
+        'deep-plum': '#3B214F',
+        'warm-gold': '#FFC46B',
+        'primary': '#7C4DFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8DEFF',
+        'on-primary-container': '#20005F',
+        'secondary': '#FF8FBE',
+        'on-secondary': '#3E0022',
+        'secondary-container': '#FFD6E8',
+        'on-secondary-container': '#3B214F',
+        'tertiary': '#FFC46B',
+        'on-tertiary': '#291800',
+        'tertiary-container': '#FFEEDB',
+        'on-tertiary-container': '#442B00',
+        'surface': '#FFF8F0',
+        'on-surface': '#3B214F',
+        'on-surface-variant': '#6F5384',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFECF2',
+        'surface-container': '#F6EDFF',
+        'surface-container-high': '#E8DEFF',
+        'outline': '#896B9F',
+        'outline-variant': '#E7DFF5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#1F7A53',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'accent': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'accent-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'accent-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'accent-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'confetti-burst': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'confetti-burst': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'confetti-burst': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-surface">
+  <div class="min-h-[1024px] relative bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Builder Top Bar -->
+    <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#" class="inline-flex items-center gap-gutter-xs">
+            <span class="w-9 h-9 rounded-md bg-gradient-to-br from-primary-pink via-lavender to-brand-purple flex items-center justify-center shadow-sm">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3.5C12.8 4.8 13.5 5.8 13.5 6.8C13.5 7.6 12.8 8.3 12 8.3C11.2 8.3 10.5 7.6 10.5 6.8C10.5 5.8 11.2 4.8 12 3.5Z" fill="#FFC46B"></path>
+                <rect x="6" y="10" width="12" height="9" rx="3" fill="#FFFFFF"></rect>
+              </svg>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface">BIRTHORA</span>
+          </a>
+
+          <!-- Step Indicator -->
+          <nav aria-label="Builder steps" class="hidden md:flex items-center gap-gutter-sm pl-gutter-md border-l border-outline-variant">
+            <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">1. Template</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">2. Personalize</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-label-md" aria-hidden="true">chevron_right</span>
+            <span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">3. Share</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface px-5 py-2.5 font-label text-label-lg hover:bg-secondary-container transition-colors">
+            Save draft
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg shadow-md hover:opacity-95 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">celebration</span>
+            <span>Publish surprise</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Form Column -->
+      <section class="lg:col-span-7 rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface">Customize Your Surprise</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Every change updates Sarah&#39;s live phone preview on the right.</p>
+        </div>
+
+        <!-- Recipient & Sender -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Recipient Name</span>
+            <input id="recipientInput" type="text" value="Sarah" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Sender Name</span>
+            <input id="senderInput" type="text" value="Maya" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+          </label>
+        </div>
+
+        <!-- Birthday Message -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Birthday Message</span>
+          <textarea id="messageInput" rows="3" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">Wishing you the brightest year ahead filled with laughter, iced lattes, and unforgettable adventures!</textarea>
+        </label>
+
+        <!-- Photo Upload Dropzone with Thumbnails -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface">Memory Photos</span>
+          <div class="rounded-md border-2 border-dashed border-outline bg-surface-container-low/60 p-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_photo_alternate</span>
+              </span>
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Drop photos here or browse</p>
+                <p class="font-body text-body-sm text-on-surface-variant">3 of 5 photos added (Free plan)</p>
+              </div>
+            </div>
+            <button type="button" class="rounded-full bg-surface-container-lowest border border-outline-variant px-4 py-2 font-label text-label-md text-on-surface hover:bg-secondary-container">Upload Photos</button>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <img src="images/surprise_builder_image_1.jpg" alt="Uploaded memory 1" class="w-full h-20 object-cover rounded-sm border border-outline-variant">
+            <img src="images/surprise_builder_image_2.jpg" alt="Uploaded memory 2" class="w-full h-20 object-cover rounded-sm border border-outline-variant">
+            <img src="images/surprise_builder_image_3.jpg" alt="Uploaded memory 3" class="w-full h-20 object-cover rounded-sm border border-outline-variant">
+          </div>
+        </div>
+
+        <!-- Template & Theme Pickers -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Template Choice</span>
+            <select id="templateSelect" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+              <option value="Blush Balloon Bash" selected>Blush Balloon Bash</option>
+              <option value="Lavender Love Letter">Lavender Love Letter</option>
+              <option value="Golden Hour Glow">Golden Hour Glow</option>
+              <option value="Confetti Cake Pop">Confetti Cake Pop</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Theme Style</span>
+            <select id="themeSelect" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+              <option value="blush" selected>Blush Pastel</option>
+              <option value="lavender">Lavender Dream</option>
+              <option value="golden">Golden Hour</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Color Swatches -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Accent Palette</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" aria-label="Primary Pink" class="w-9 h-9 rounded-full bg-primary-pink ring-2 ring-offset-2 ring-primary"></button>
+            <button type="button" aria-label="Soft Pink" class="w-9 h-9 rounded-full bg-soft-pink border border-outline-variant"></button>
+            <button type="button" aria-label="Lavender" class="w-9 h-9 rounded-full bg-lavender border border-outline-variant"></button>
+            <button type="button" aria-label="Royal Purple" class="w-9 h-9 rounded-full bg-brand-purple border border-outline-variant"></button>
+            <button type="button" aria-label="Warm Gold" class="w-9 h-9 rounded-full bg-warm-gold border border-outline-variant"></button>
+          </div>
+        </div>
+
+        <!-- Music & Animation Pickers -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Background Music</span>
+            <select class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+              <option selected>Acoustic Happy Birthday</option>
+              <option>Dreamy Music Box</option>
+              <option>Sunny Ukulele</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Celebration Animation</span>
+            <select class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container">
+              <option selected>Confetti Burst</option>
+              <option>Floating Hearts</option>
+              <option>Starlight Sparkle</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Right Live Phone Preview -->
+      <aside class="lg:col-span-5 flex flex-col items-center gap-gutter-md lg:sticky lg:top-24">
+        <div class="inline-flex items-center gap-gutter-xs px-4 py-1.5 rounded-full bg-surface-container-lowest/90 border border-outline-variant shadow-sm">
+          <span class="material-symbols-outlined text-primary text-title-sm" aria-hidden="true">smartphone</span>
+          <span class="font-label text-label-md text-on-surface">Live Mobile Preview</span>
+        </div>
+
+        <!-- Phone Mockup Frame -->
+        <div class="w-full max-w-[360px] rounded-xl bg-deep-plum p-3 shadow-xl">
+          <div id="previewCanvas" class="rounded-lg bg-gradient-to-b from-soft-pink via-surface to-lavender p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span id="previewTemplateBadge" class="px-3 py-1 rounded-full bg-surface-container-lowest/90 font-label text-label-sm text-on-surface">Blush Balloon Bash</span>
+              <span class="material-symbols-outlined text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">music_note</span>
+            </div>
+
+            <div class="overflow-hidden rounded-md border border-surface-container-lowest shadow-sm">
+              <img src="images/surprise_builder_image_4.jpg" alt="Preview birthday cake" class="w-full h-44 object-cover">
+            </div>
+
+            <div class="text-center flex flex-col gap-gutter-xs">
+              <h2 id="previewTitle" class="font-headline text-headline-md text-on-surface">Happy Birthday, Sarah!</h2>
+              <p id="previewMessage" class="font-body text-body-sm text-on-surface text-pretty">
+                Wishing you the brightest year ahead filled with laughter, iced lattes, and unforgettable adventures!
+              </p>
+              <span id="previewSender" class="font-accent text-accent-md text-on-primary-container pt-gutter-xs">With love, Maya</span>
+            </div>
+
+            <div class="rounded-md bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-sm flex items-center justify-around text-center">
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">cake</span>
+                <span class="font-label text-label-sm text-on-surface">Candles</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">featured_seasonal_and_gifts</span>
+                <span class="font-label text-label-sm text-on-surface">Gift</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_library</span>
+                <span class="font-label text-label-sm text-on-surface">3 Photos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var recipientInput = document.getElementById('recipientInput');
+      var senderInput = document.getElementById('senderInput');
+      var messageInput = document.getElementById('messageInput');
+      var templateSelect = document.getElementById('templateSelect');
+      var themeSelect = document.getElementById('themeSelect');
+
+      var previewTitle = document.getElementById('previewTitle');
+      var previewSender = document.getElementById('previewSender');
+      var previewMessage = document.getElementById('previewMessage');
+      var previewTemplateBadge = document.getElementById('previewTemplateBadge');
+      var previewCanvas = document.getElementById('previewCanvas');
+
+      recipientInput.addEventListener('input', function () {
+        previewTitle.textContent = 'Happy Birthday, ' + (recipientInput.value.trim() || 'Friend') + '!';
+      });
+      senderInput.addEventListener('input', function () {
+        previewSender.textContent = 'With love, ' + (senderInput.value.trim() || 'You');
+      });
+      messageInput.addEventListener('input', function () {
+        previewMessage.textContent = messageInput.value;
+      });
+      templateSelect.addEventListener('change', function () {
+        previewTemplateBadge.textContent = templateSelect.value;
+      });
+      themeSelect.addEventListener('change', function () {
+        if (themeSelect.value === 'lavender') {
+          previewCanvas.className = 'rounded-lg bg-gradient-to-b from-lavender via-surface to-primary-container p-gutter-md flex flex-col gap-gutter-md';
+        } else if (themeSelect.value === 'golden') {
+          previewCanvas.className = 'rounded-lg bg-gradient-to-b from-tertiary-container via-surface to-soft-pink p-gutter-md flex flex-col gap-gutter-md';
+        } else {
+          previewCanvas.className = 'rounded-lg bg-gradient-to-b from-soft-pink via-surface to-lavender p-gutter-md flex flex-col gap-gutter-md';
+        }
+      });
+    })();
+  </script>
+
+
+<script>
+document.addEventListener('click',function(e){var t=(e.target.innerText||'').trim().toLowerCase();var map={'create a surprise':'builder.html','explore greetings':'templates.html','templates':'templates.html','pricing':'pricing.html','sign in':'login.html','get started':'login.html','use template':'builder.html','publish':'surprise.html','home':'index.html','dashboard':'dashboard.html'};for(var k in map){if(t===k||t.startsWith(k)){location.href=map[k];break;}}});
+</script></body></html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIRTHORA — Template Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#FFF8F0',
+        'soft-pink': '#FFD6E8',
+        'primary-pink': '#FF8FBE',
+        'lavender': '#DCCBFF',
+        'brand-purple': '#7C4DFF',
+        'deep-plum': '#3B214F',
+        'warm-gold': '#FFC46B',
+        'primary': '#7C4DFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8DEFF',
+        'on-primary-container': '#20005F',
+        'secondary': '#FF8FBE',
+        'on-secondary': '#3E0022',
+        'secondary-container': '#FFD6E8',
+        'on-secondary-container': '#3B214F',
+        'tertiary': '#FFC46B',
+        'on-tertiary': '#291800',
+        'tertiary-container': '#FFEEDB',
+        'on-tertiary-container': '#442B00',
+        'surface': '#FFF8F0',
+        'on-surface': '#3B214F',
+        'on-surface-variant': '#6F5384',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFECF2',
+        'surface-container': '#F6EDFF',
+        'surface-container-high': '#E8DEFF',
+        'outline': '#896B9F',
+        'outline-variant': '#E7DFF5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#1F7A53',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'accent': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'accent-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'accent-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'accent-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'confetti-burst': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'confetti-burst': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'confetti-burst': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-surface">
+  <div class="min-h-[1024px] relative overflow-x-hidden bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Soft pastel header wash -->
+    <div class="pointer-events-none absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-soft-pink/45 via-lavender/25 to-surface"></div>
+
+    <!-- Top Navigation (matches HomepageDesktop shell) -->
+    <header class="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="inline-flex items-center gap-gutter-sm rounded-full pr-2">
+          <span class="w-10 h-10 rounded-md bg-gradient-to-br from-primary-pink via-lavender to-brand-purple flex items-center justify-center shadow-sm">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3.5C12.8 4.8 13.5 5.8 13.5 6.8C13.5 7.6 12.8 8.3 12 8.3C11.2 8.3 10.5 7.6 10.5 6.8C10.5 5.8 11.2 4.8 12 3.5Z" fill="#FFC46B"></path>
+              <rect x="6" y="10" width="12" height="9" rx="3" fill="#FFFFFF"></rect>
+              <path d="M6 13.5C7.5 14.5 9 14.5 10.5 13.5C12 12.5 13.5 12.5 15 13.5C16.2 14.3 17.2 14.3 18 13.8V11.5C18 10.7 17.3 10 16.5 10H7.5C6.7 10 6 10.7 6 11.5V13.5Z" fill="#FFD6E8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight">BIRTHORA</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#templates" aria-current="page" class="font-label text-label-lg text-primary">Templates</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">How It Works</a>
+          <a href="#pricing" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">Pricing</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#signin" class="font-label text-label-lg text-on-surface hover:text-primary px-gutter-sm py-gutter-xs transition-colors duration-state-change">Sign in</a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-6 py-3 shadow-md transition-transform duration-state-change hover:-translate-y-0.5 hover:opacity-95">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create a Surprise</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header + Search -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-md text-on-surface text-balance">Template Library</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Pick a handcrafted celebration theme and make it yours with photos, music, and a personal birthday wish.
+          </p>
+        </div>
+
+        <!-- Search Bar -->
+        <label class="w-full lg:max-w-md flex flex-col gap-gutter-xs">
+          <span class="sr-only">Search templates</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="templateSearch" type="search" placeholder="Search templates (e.g., Lavender, Cute, Dad)..." class="w-full rounded-full border border-outline-variant bg-surface-container-lowest/90 backdrop-blur-md pl-11 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-container shadow-sm">
+          </div>
+        </label>
+      </section>
+
+      <!-- Filter Chips -->
+      <section aria-label="Template categories" class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-filter="All" class="filter-chip px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm transition-colors">All</button>
+        <button type="button" data-filter="Cute" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Cute</button>
+        <button type="button" data-filter="Romantic" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Romantic</button>
+        <button type="button" data-filter="Best Friend" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Best Friend</button>
+        <button type="button" data-filter="Sister" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Sister</button>
+        <button type="button" data-filter="Brother" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Brother</button>
+        <button type="button" data-filter="Mom &amp; Dad" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Mom &amp; Dad</button>
+        <button type="button" data-filter="Aesthetic" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Aesthetic</button>
+        <button type="button" data-filter="Luxury" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Luxury</button>
+        <button type="button" data-filter="Funny" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Funny</button>
+        <button type="button" data-filter="Minimal" class="filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors">Minimal</button>
+      </section>
+
+      <!-- 9 Template Cards Grid -->
+      <section aria-label="Templates" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch" id="templateGrid">
+
+        <!-- 1. Blush Balloon Bash -->
+        <article data-category="Cute" data-name="Blush Balloon Bash" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_1.jpg" alt="Blush Balloon Bash template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Free</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Cute</span>
+            <h2 class="font-title text-title-lg text-on-surface">Blush Balloon Bash</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Floating pink balloons, interactive cake candles, and confetti bursts.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+        <!-- 2. Lavender Love Letter -->
+        <article data-category="Romantic" data-name="Lavender Love Letter" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_2.jpg" alt="Lavender Love Letter template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Free</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Romantic</span>
+            <h2 class="font-title text-title-lg text-on-surface">Lavender Love Letter</h2>
+            <p class="font-body text-body-md text-on-surface-variant">An animated wax-seal envelope with a heartfelt keepsake gallery.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+        <!-- 3. Golden Hour Glow -->
+        <article data-category="Aesthetic" data-name="Golden Hour Glow" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_3.jpg" alt="Golden Hour Glow template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+              Premium
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Aesthetic</span>
+            <h2 class="font-title text-title-lg text-on-surface">Golden Hour Glow</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Warm sunlit sparklers, soft cream frames, and acoustic birthday tunes.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+        <!-- 4. Confetti Cake Pop -->
+        <article data-category="Best Friend" data-name="Confetti Cake Pop" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_4.jpg" alt="Confetti Cake Pop template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Free</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Best Friend</span>
+            <h2 class="font-title text-title-lg text-on-surface">Confetti Cake Pop</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Playful cake-cutting moment with inside-joke polaroids and sparkles.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+        <!-- 5. Velvet Rose Wish -->
+        <article data-category="Luxury" data-name="Velvet Rose Wish" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_5.jpg" alt="Velvet Rose Wish template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+              Premium
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Luxury</span>
+            <h2 class="font-title text-title-lg text-on-surface">Velvet Rose Wish</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Silk ribbon gift reveal, floral borders, and timeless serif typography.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+        <!-- 6. Starlit Surprise -->
+        <article data-category="Minimal" data-name="Starlit Surprise" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_6.jpg" alt="Starlit Surprise template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Free</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Minimal</span>
+            <h2 class="font-title text-title-lg text-on-surface">Starlit Surprise</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Twinkling gold stars, midnight countdown, and a dreamy wish jar.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+        <!-- 7. Sister Sparkle Jar -->
+        <article data-category="Sister" data-name="Sister Sparkle Jar" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_7.jpg" alt="Sister Sparkle Jar template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Free</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Sister</span>
+            <h2 class="font-title text-title-lg text-on-surface">Sister Sparkle Jar</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Glowing fairy-light notes filled with childhood memories and inside jokes.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+        <!-- 8. Dad's Golden Toast -->
+        <article data-category="Mom &amp; Dad" data-name="Dad&#39;s Golden Toast" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_8.jpg" alt="Dad&#39;s Golden Toast template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+              Premium
+            </span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Mom &amp; Dad</span>
+            <h2 class="font-title text-title-lg text-on-surface">Dad&#39;s Golden Toast</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Warm celebratory cheers, family photo timeline, and a heartfelt tribute.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+        <!-- 9. Giggle Cake Chaos -->
+        <article data-category="Funny" data-name="Giggle Cake Chaos" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="template-card h-full rounded-lg bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="relative overflow-hidden rounded-md">
+            <img src="images/template_library_image_9.jpg" alt="Giggle Cake Chaos template preview" class="w-full h-48 object-cover">
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Free</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs flex-1">
+            <span class="font-label text-label-sm text-on-primary-container">Funny</span>
+            <h2 class="font-title text-title-lg text-on-surface">Giggle Cake Chaos</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Quirky tilted cake, playful sound effects, and hilarious throwback snaps.</p>
+          </div>
+          <footer>
+            <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:opacity-95 transition-opacity">Use Template</button>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- Empty State (hidden by default) -->
+      <div id="emptyState" hidden class="rounded-lg bg-surface-container-lowest/85 border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-display-md text-primary" aria-hidden="true">search_off</span>
+        <h2 class="font-headline text-headline-sm text-on-surface">No templates match that search</h2>
+        <p class="font-body text-body-md text-on-surface-variant">Try clearing your search or picking another celebration category.</p>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low/80 border-t border-outline-variant/70">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col items-center md:items-start gap-gutter-xs">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-sm bg-gradient-to-br from-primary-pink via-lavender to-brand-purple flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3.5C12.8 4.8 13.5 5.8 13.5 6.8C13.5 7.6 12.8 8.3 12 8.3C11.2 8.3 10.5 7.6 10.5 6.8C10.5 5.8 11.2 4.8 12 3.5Z" fill="#FFC46B"></path>
+                <rect x="6" y="10" width="12" height="9" rx="3" fill="#FFFFFF"></rect>
+              </svg>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface">BIRTHORA</span>
+          </div>
+          <p class="font-accent text-accent-sm text-on-surface-variant">Make Their Birthday Unforgettable.</p>
+        </div>
+
+        <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-gutter-lg font-label text-label-md text-on-surface-variant">
+          <a href="#templates" class="hover:text-primary">Templates</a>
+          <a href="#how-it-works" class="hover:text-primary">How It Works</a>
+          <a href="#pricing" class="hover:text-primary">Pricing</a>
+          <a href="#signin" class="hover:text-primary">Sign in</a>
+          <a href="#privacy" class="hover:text-primary">Privacy</a>
+          <a href="#terms" class="hover:text-primary">Terms</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.filter-chip');
+      var cards = document.querySelectorAll('.template-card');
+      var searchInput = document.getElementById('templateSearch');
+      var emptyState = document.getElementById('emptyState');
+      var activeCategory = 'All';
+
+      function applyFilters() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var name = (card.getAttribute('data-name') || '').toLowerCase();
+          var matchesCat = activeCategory === 'All' || cat === activeCategory;
+          var matchesQuery = !query || name.indexOf(query) !== -1 || cat.toLowerCase().indexOf(query) !== -1;
+
+          if (matchesCat && matchesQuery) {
+            card.hidden = false;
+            visibleCount++;
+          } else {
+            card.hidden = true;
+          }
+        });
+
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeCategory = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            c.className = 'filter-chip px-4 py-2 rounded-full bg-surface-container-lowest/85 border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors';
+          });
+          chip.className = 'filter-chip px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm transition-colors';
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+<script>
+document.addEventListener('click',function(e){var t=(e.target.innerText||'').trim().toLowerCase();var map={'create a surprise':'builder.html','explore greetings':'templates.html','templates':'templates.html','pricing':'pricing.html','sign in':'login.html','get started':'login.html','use template':'builder.html','publish':'surprise.html','home':'index.html','dashboard':'dashboard.html'};for(var k in map){if(t===k||t.startsWith(k)){location.href=map[k];break;}}});
+</script></body></html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIRTHORA — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#FFF8F0',
+        'soft-pink': '#FFD6E8',
+        'primary-pink': '#FF8FBE',
+        'lavender': '#DCCBFF',
+        'brand-purple': '#7C4DFF',
+        'deep-plum': '#3B214F',
+        'warm-gold': '#FFC46B',
+        'primary': '#7C4DFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8DEFF',
+        'on-primary-container': '#20005F',
+        'secondary': '#FF8FBE',
+        'on-secondary': '#3E0022',
+        'secondary-container': '#FFD6E8',
+        'on-secondary-container': '#3B214F',
+        'tertiary': '#FFC46B',
+        'on-tertiary': '#291800',
+        'tertiary-container': '#FFEEDB',
+        'on-tertiary-container': '#442B00',
+        'surface': '#FFF8F0',
+        'on-surface': '#3B214F',
+        'on-surface-variant': '#6F5384',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFECF2',
+        'surface-container': '#F6EDFF',
+        'surface-container-high': '#E8DEFF',
+        'outline': '#896B9F',
+        'outline-variant': '#E7DFF5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#1F7A53',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'accent': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'accent-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'accent-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'accent-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'confetti-burst': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'confetti-burst': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'confetti-burst': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-surface">
+  <div class="min-h-[1024px] bg-surface flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Soft Pastel Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-surface-container-low/80 border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-lg flex flex-col gap-gutter-xl lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <a href="#" class="inline-flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-md bg-gradient-to-br from-primary-pink via-lavender to-brand-purple flex items-center justify-center shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3.5C12.8 4.8 13.5 5.8 13.5 6.8C13.5 7.6 12.8 8.3 12 8.3C11.2 8.3 10.5 7.6 10.5 6.8C10.5 5.8 11.2 4.8 12 3.5Z" fill="#FFC46B"></path>
+            <rect x="6" y="10" width="12" height="9" rx="3" fill="#FFFFFF"></rect>
+          </svg>
+        </span>
+        <span class="font-headline text-title-lg text-on-surface">BIRTHORA</span>
+      </a>
+
+      <nav aria-label="Admin navigation" class="flex flex-wrap lg:flex-col gap-gutter-xs">
+        <a href="#overview" aria-current="page" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="#users" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-full text-on-surface hover:bg-surface-container-lowest font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+        <a href="#templates" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-full text-on-surface hover:bg-surface-container-lowest font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">style</span>
+          <span>Templates</span>
+        </a>
+        <a href="#themes" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-full text-on-surface hover:bg-surface-container-lowest font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+          <span>Themes</span>
+        </a>
+        <a href="#premium" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-full text-on-surface hover:bg-surface-container-lowest font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+          <span>Premium</span>
+        </a>
+        <a href="#subscriptions" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-full text-on-surface hover:bg-surface-container-lowest font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+          <span>Subscriptions</span>
+        </a>
+        <a href="#analytics" class="flex items-center gap-gutter-sm px-4 py-2.5 rounded-full text-on-surface hover:bg-surface-container-lowest font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          <span>Analytics</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Admin Overview</h1>
+          <p class="font-body text-body-md text-on-surface-variant">All figures and activity rows below are labeled sample data for preview.</p>
+        </div>
+        <span class="px-4 py-1.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">Sample data</span>
+      </header>
+
+      <!-- Stat Cards (Sample Data) -->
+      <section aria-label="Sample metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <div class="rounded-lg bg-surface-container-lowest/90 border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Total users</span>
+            <span class="font-label text-label-sm text-on-primary-container bg-primary-container px-2 py-0.5 rounded-full">Sample data</span>
+          </div>
+          <span class="font-display text-display-md text-on-surface tabular-nums">1,240</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container-lowest/90 border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Active surprises</span>
+            <span class="font-label text-label-sm text-on-primary-container bg-primary-container px-2 py-0.5 rounded-full">Sample data</span>
+          </div>
+          <span class="font-display text-display-md text-on-surface tabular-nums">3,480</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container-lowest/90 border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Premium subscribers</span>
+            <span class="font-label text-label-sm text-on-primary-container bg-primary-container px-2 py-0.5 rounded-full">Sample data</span>
+          </div>
+          <span class="font-display text-display-md text-on-surface tabular-nums">312</span>
+        </div>
+
+        <div class="rounded-lg bg-surface-container-lowest/90 border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Revenue</span>
+            <span class="font-label text-label-sm text-on-primary-container bg-primary-container px-2 py-0.5 rounded-full">Sample data</span>
+          </div>
+          <span class="font-display text-display-md text-on-surface tabular-nums">$2,180</span>
+        </div>
+      </section>
+
+      <!-- Soft Pink/Purple Analytics Chart -->
+      <section class="rounded-lg bg-surface-container-lowest/90 border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-lg text-on-surface">Weekly Surprises Created</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Sample data illustration across 7 days</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Sample data</span>
+        </div>
+
+        <div class="w-full h-48 rounded-md bg-gradient-to-b from-surface-container-low/50 to-surface p-gutter-md flex items-end justify-around gap-gutter-md border border-outline-variant/50">
+          <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+            <div class="w-full max-w-12 h-20 rounded-t-md bg-gradient-to-t from-primary-pink to-lavender"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">Mon</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+            <div class="w-full max-w-12 h-24 rounded-t-md bg-gradient-to-t from-primary-pink to-lavender"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">Tue</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+            <div class="w-full max-w-12 h-16 rounded-t-md bg-gradient-to-t from-primary-pink to-lavender"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">Wed</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+            <div class="w-full max-w-12 h-28 rounded-t-md bg-gradient-to-t from-brand-purple to-primary-pink"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">Thu</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+            <div class="w-full max-w-12 h-32 rounded-t-md bg-gradient-to-t from-brand-purple to-primary-pink"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">Fri</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+            <div class="w-full max-w-12 h-36 rounded-t-md bg-gradient-to-t from-brand-purple to-primary-pink"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">Sat</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+            <div class="w-full max-w-12 h-28 rounded-t-md bg-gradient-to-t from-primary-pink to-lavender"></div>
+            <span class="font-label text-label-sm text-on-surface-variant">Sun</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Split: Recent Users Table + Templates Management -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg">
+
+        <!-- Recent Users Table -->
+        <section class="xl:col-span-7 rounded-lg bg-surface-container-lowest/90 border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Recent Users</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">Sample data</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant font-label text-label-sm text-on-surface-variant">
+                  <th class="py-2.5 pr-4">Name</th>
+                  <th class="py-2.5 pr-4">Plan</th>
+                  <th class="py-2.5 pr-4">Surprises</th>
+                  <th class="py-2.5">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/60 font-body text-body-sm">
+                <tr>
+                  <td class="py-3 pr-4 font-semibold text-on-surface">Maya</td>
+                  <td class="py-3 pr-4">Free</td>
+                  <td class="py-3 pr-4 tabular-nums">2</td>
+                  <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-semibold text-on-surface">Daniel</td>
+                  <td class="py-3 pr-4">Premium</td>
+                  <td class="py-3 pr-4 tabular-nums">6</td>
+                  <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-semibold text-on-surface">Chloe</td>
+                  <td class="py-3 pr-4">Pro</td>
+                  <td class="py-3 pr-4 tabular-nums">11</td>
+                  <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-semibold text-on-surface">Liam</td>
+                  <td class="py-3 pr-4">Free</td>
+                  <td class="py-3 pr-4 tabular-nums">1</td>
+                  <td class="py-3"><span class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Templates & Themes Management Rows -->
+        <section class="xl:col-span-5 rounded-lg bg-surface-container-lowest/90 border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Templates &amp; Themes</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">Live toggles</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-surface-container-low/60 border border-outline-variant p-gutter-md flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-sm text-on-surface">Blush Balloon Bash</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Cute · Free</p>
+              </div>
+              <input type="checkbox" checked aria-label="Toggle Blush Balloon Bash" class="w-5 h-5 rounded text-primary focus:ring-primary">
+            </div>
+
+            <div class="rounded-md bg-surface-container-low/60 border border-outline-variant p-gutter-md flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-sm text-on-surface">Golden Hour Glow</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Aesthetic · Premium</p>
+              </div>
+              <input type="checkbox" checked aria-label="Toggle Golden Hour Glow" class="w-5 h-5 rounded text-primary focus:ring-primary">
+            </div>
+
+            <div class="rounded-md bg-surface-container-low/60 border border-outline-variant p-gutter-md flex items-center justify-between">
+              <div>
+                <h3 class="font-title text-title-sm text-on-surface">Velvet Rose Wish</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Luxury · Premium</p>
+              </div>
+              <input type="checkbox" checked aria-label="Toggle Velvet Rose Wish" class="w-5 h-5 rounded text-primary focus:ring-primary">
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+<script>
+document.addEventListener('click',function(e){var t=(e.target.innerText||'').trim().toLowerCase();var map={'create a surprise':'builder.html','explore greetings':'templates.html','templates':'templates.html','pricing':'pricing.html','sign in':'login.html','get started':'login.html','use template':'builder.html','publish':'surprise.html','home':'index.html','dashboard':'dashboard.html'};for(var k in map){if(t===k||t.startsWith(k)){location.href=map[k];break;}}});
+</script></body></html>
