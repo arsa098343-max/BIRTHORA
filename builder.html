@@ -371,7 +371,7 @@ function modal(title,body){var o=document.createElement('div');o.style.cssText='
 
 /* ---------- Builder ---------- */
 var rI=document.getElementById('recipientInput'),sI=document.getElementById('senderInput'),mI=document.getElementById('messageInput'),tS=document.getElementById('templateSelect');
-function builderData(){var sels=[].map.call(document.querySelectorAll('select'),function(s){return s.value;});return{recipient:rI?rI.value.trim():'',sender:sI?sI.value.trim():'',message:mI?mI.value.trim():'',template:tS?tS.value:'',selects:sels};}
+function builderData(){var sels=[].map.call(document.querySelectorAll('select'),function(s){return s.value;});return{recipient:rI?rI.value.trim():'',sender:sI?sI.value.trim():'',message:mI?mI.value.trim():'',template:tS?tS.value:'',selects:sels,photoCount:loadPhotos().length};}
 function applyTemplate(name){if(!tS||!name)return;var found=[].some.call(tS.options,function(o){return o.value===name;});if(!found){var o=document.createElement('option');o.value=name;o.textContent=name;tS.appendChild(o);}tS.value=name;var badge=document.getElementById('previewTemplateBadge');if(badge)badge.textContent=name;}
 function updateSubtitle(){if(!rI)return;var name=rI.value.trim()||'Friend';document.querySelectorAll('p').forEach(function(p){if(/live phone preview/.test(p.textContent))p.textContent='Every change updates '+name+'\u2019s live phone preview on the right.';});}
 if(rI){
@@ -432,6 +432,197 @@ if(document.getElementById('summaryPrice')){
   selectPlan(qp&&PLANS[qp]?qp:(ls('birthoraPlan')||'Premium'),false);
   ['monthlyBtn','yearlyBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){billing=(id==='yearlyBtn')?'y':'m';setTimeout(function(){selectPlan(selectedPlan,false);},0);});});
 }
+
+
+/* ---------- Memory Photos: upload, persist, gallery (birthora-photos-v1) ---------- */
+var PHOTO_KEY='birthoraPhotos', PHOTO_MAX=5;
+function loadPhotos(){try{var a=JSON.parse(ls(PHOTO_KEY)||'[]');if(!Array.isArray(a))return[];return a.filter(function(p){return p&&(typeof p==='string'||p.src);}).map(function(p){return typeof p==='string'?{src:p,name:'Memory photo'}:p;}).slice(0,PHOTO_MAX);}catch(e){return[];}}
+function storePhotos(photos){
+  var attempts=[photos];
+  // If quota is tight, progressively shrink the stored copies.
+  [700,520,380].forEach(function(maxDim){attempts.push(null);});
+  function tryAt(i){
+    if(i>=attempts.length)return Promise.resolve(false);
+    var data=attempts[i];
+    var prep=data?Promise.resolve(data):Promise.all(photos.map(function(p){return shrinkDataUrl(p.src,[700,520,380][i-1],0.62).then(function(src){return{src:src,name:p.name};});}));
+    return prep.then(function(list){
+      try{localStorage.setItem(PHOTO_KEY,JSON.stringify(list));photos.splice.apply(photos,[0,photos.length].concat(list));return true;}
+      catch(e){return tryAt(i+1);}
+    });
+  }
+  return tryAt(0);
+}
+function shrinkDataUrl(src,maxDim,quality){
+  return new Promise(function(resolve){
+    var img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1,maxDim/Math.max(img.naturalWidth,img.naturalHeight));
+      var c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.naturalWidth*scale));
+      c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      try{resolve(c.toDataURL('image/jpeg',quality));}catch(e){resolve(src);}
+    };
+    img.onerror=function(){resolve(src);};
+    img.src=src;
+  });
+}
+function fileToPhoto(file){
+  return new Promise(function(resolve,reject){
+    var reader=new FileReader();
+    reader.onerror=reject;
+    reader.onload=function(){
+      shrinkDataUrl(reader.result,900,0.74).then(function(src){
+        resolve({src:src,name:(file.name||'Memory photo').replace(/\.[^.]+$/,'')});
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* Builder upload UI */
+(function(){
+  var uploadBtn=null;
+  document.querySelectorAll('button').forEach(function(b){if(b.textContent.trim()==='Upload Photos')uploadBtn=b;});
+  if(!uploadBtn||!rI)return;
+  var dropzone=uploadBtn.parentElement;
+  while(dropzone&&!/Drop photos here/.test(dropzone.textContent))dropzone=dropzone.parentElement;
+  if(!dropzone)return;
+  var section=dropzone.parentElement;
+  var grid=dropzone.nextElementSibling;
+  var countText=null;
+  dropzone.querySelectorAll('p').forEach(function(p){if(/photos added/.test(p.textContent))countText=p;});
+  var previewCount=null,previewImg=null;
+  document.querySelectorAll('span').forEach(function(s){if(/^\d+ Photos?$/.test(s.textContent.trim()))previewCount=s;});
+  document.querySelectorAll('img').forEach(function(im){if(im.alt==='Preview birthday cake')previewImg=im;});
+  var originalPreview=previewImg?previewImg.src:'';
+  var photos=loadPhotos();
+  var hasStoredPhotos=ls(PHOTO_KEY)!==null; /* keep sample photos until first upload */
+  var input=document.createElement('input');
+  input.type='file';input.accept='image/*';input.multiple=true;input.style.display='none';
+  input.setAttribute('aria-label','Upload memory photos');
+  document.body.appendChild(input);
+  dropzone.style.cursor='pointer';
+  dropzone.title='Click to upload photos, or drag and drop them here';
+
+  function render(){
+    if(!hasStoredPhotos&&!photos.length)return;
+    if(countText)countText.textContent=photos.length+' of '+PHOTO_MAX+' photos added (Free plan)';
+    if(previewCount)previewCount.textContent=photos.length+(photos.length===1?' Photo':' Photos');
+    if(previewImg)previewImg.src=photos.length?photos[0].src:originalPreview;
+    if(!grid)return;
+    grid.innerHTML='';
+    if(!photos.length){
+      var empty=document.createElement('div');
+      empty.textContent='No photos yet — click Upload Photos to add your memories.';
+      empty.style.cssText='grid-column:1/-1;text-align:center;padding:18px;border:1px dashed #C9A7C7;border-radius:12px;color:#7A5C7E;font:500 13px "Plus Jakarta Sans",sans-serif;cursor:pointer';
+      empty.addEventListener('click',function(){input.click();});
+      grid.appendChild(empty);
+      return;
+    }
+    photos.forEach(function(photo,i){
+      var wrap=document.createElement('div');
+      wrap.style.cssText='position:relative;cursor:pointer';
+      wrap.title='Click to remove this photo';
+      var img=document.createElement('img');
+      img.src=photo.src;img.alt=photo.name||('Uploaded memory '+(i+1));
+      img.className='w-full h-20 object-cover rounded-sm border border-outline-variant';
+      var x=document.createElement('button');
+      x.type='button';x.textContent='\u00D7';x.title='Remove photo';
+      x.setAttribute('aria-label','Remove photo '+(i+1));
+      x.style.cssText='position:absolute;top:4px;right:4px;width:22px;height:22px;border:0;border-radius:999px;background:rgba(59,33,79,.85);color:#FFF8F0;font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center';
+      wrap.appendChild(img);wrap.appendChild(x);
+      wrap.addEventListener('click',function(e){
+        e.preventDefault();e.stopPropagation();
+        hasStoredPhotos=true;photos.splice(i,1);
+        storePhotos(photos).then(function(){render();toast('Photo removed');});
+      });
+      grid.appendChild(wrap);
+    });
+  }
+  function addFiles(fileList){
+    var files=[].slice.call(fileList||[]).filter(function(f){return /^image\//.test(f.type);});
+    if(!files.length){toast('Please choose image files');return;}
+    var room=PHOTO_MAX-photos.length;
+    if(room<=0){toast('Free plan limit: '+PHOTO_MAX+' photos');return;}
+    var chosen=files.slice(0,room),skipped=files.length-chosen.length;
+    toast('Adding photo'+(chosen.length>1?'s':'')+'\u2026');
+    Promise.all(chosen.map(fileToPhoto)).then(function(newPhotos){
+      hasStoredPhotos=true;photos=photos.concat(newPhotos);
+      return storePhotos(photos);
+    }).then(function(saved){
+      render();
+      if(!saved)toast('Photos added, but browser storage is full');
+      else if(skipped)toast('Added '+chosen.length+' \u2014 Free plan limit is '+PHOTO_MAX+' photos');
+      else toast(chosen.length+(chosen.length===1?' photo':' photos')+' added \u2713');
+    }).catch(function(){toast('Could not read that photo');});
+  }
+  dropzone.addEventListener('click',function(e){e.preventDefault();input.click();});
+  input.addEventListener('change',function(){addFiles(input.files);input.value='';});
+  ['dragenter','dragover'].forEach(function(ev){dropzone.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();dropzone.style.outline='3px solid #FF8FBE';dropzone.style.background='rgba(255,214,232,.55)';});});
+  ['dragleave','drop'].forEach(function(ev){dropzone.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();dropzone.style.outline='';dropzone.style.background='';});});
+  dropzone.addEventListener('drop',function(e){addFiles(e.dataTransfer&&e.dataTransfer.files);});
+  render();
+})();
+
+/* Experience gallery + Surprise page: use uploaded photos */
+(function(){
+  var photos=loadPhotos();
+  if(!photos.length)return;
+  var slideImg=document.getElementById('slideImage');
+  if(slideImg){
+    var idx=0;
+    var caption=document.getElementById('slideCaption');
+    var counter=document.getElementById('slideCounter');
+    var dotsWrap=document.querySelector('[aria-label="Slide indicators"]');
+    function renderSlide(){
+      slideImg.src=photos[idx].src;
+      slideImg.alt=photos[idx].name||'Birthday memory polaroid';
+      if(caption)caption.textContent=photos[idx].name||('Memory '+(idx+1));
+      if(counter)counter.textContent=(idx+1)+' / '+photos.length;
+      if(dotsWrap){
+        dotsWrap.innerHTML='';
+        photos.forEach(function(_,i){
+          var d=document.createElement('span');
+          d.className=i===idx?'slide-dot w-2.5 h-2.5 rounded-full bg-primary':'slide-dot w-2.5 h-2.5 rounded-full bg-outline-variant';
+          dotsWrap.appendChild(d);
+        });
+      }
+    }
+    document.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('#prevSlideBtn,#nextSlideBtn'):null;
+      if(!b)return;
+      e.preventDefault();e.stopPropagation();
+      idx=(idx+(b.id==='nextSlideBtn'?1:-1)+photos.length)%photos.length;
+      renderSlide();
+    },true);
+    renderSlide();
+  }
+  // Surprise page hero + thumbnail strip
+  var hero=null;
+  document.querySelectorAll('img').forEach(function(im){if(/shareable_surprise_page_image_1/.test(im.getAttribute('src')||''))hero=im;});
+  if(hero){
+    hero.src=photos[0].src;
+    hero.alt=photos[0].name||'Birthday memory photo';
+    document.querySelectorAll('p').forEach(function(p){
+      if(/memory polaroids/.test(p.textContent))p.textContent='Includes lit candles, gift box reveal, handwritten letter, and '+photos.length+' memory photo'+(photos.length===1?'':'s')+'.';
+    });
+    if(photos.length>1&&!document.getElementById('birthoraPhotoStrip')){
+      var strip=document.createElement('div');
+      strip.id='birthoraPhotoStrip';
+      strip.style.cssText='display:grid;grid-template-columns:repeat('+Math.min(photos.length,5)+',1fr);gap:8px';
+      photos.forEach(function(photo,i){
+        var im=document.createElement('img');
+        im.src=photo.src;im.alt=photo.name||('Memory '+(i+1));
+        im.style.cssText='width:100%;height:64px;object-fit:cover;border-radius:10px;cursor:pointer';
+        im.title='Show this photo';
+        im.addEventListener('click',function(){hero.src=photo.src;});
+        strip.appendChild(im);
+      });
+      hero.parentElement.insertBefore(strip,hero.nextElementSibling);
+    }
+  }
+})();
 
 /* ---------- Click handling (capture: runs before old nav script) ---------- */
 document.addEventListener('click',function(e){
