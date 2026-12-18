@@ -210,4 +210,106 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <script>
 document.addEventListener('click',function(e){var t=(e.target.innerText||'').trim().toLowerCase();var map={'create a surprise':'builder.html','explore greetings':'templates.html','templates':'templates.html','pricing':'pricing.html','sign in':'login.html','get started':'login.html','use template':'builder.html','publish':'surprise.html','home':'index.html','dashboard':'dashboard.html'};for(var k in map){if(t===k||t.startsWith(k)){location.href=map[k];break;}}});
-</script></body></html>
+</script>
+
+
+<!-- birthora-fix-v1 -->
+<script>
+(function(){
+if(window.__birthoraFix)return; window.__birthoraFix=1;
+var REAL='https://birthora.vercel.app/surprise.html';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function toast(msg){var t=document.getElementById('birthoraToast');if(!t){t=document.createElement('div');t.id='birthoraToast';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#3B214F;color:#FFF8F0;padding:12px 22px;border-radius:999px;font:600 14px "Plus Jakarta Sans",sans-serif;box-shadow:0 10px 30px rgba(59,33,79,.35);z-index:9999;opacity:0;transition:all .3s;pointer-events:none';document.body.appendChild(t);}t.textContent=msg;requestAnimationFrame(function(){t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';});clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)';},2400);}
+function copyText(txt,msg){function done(){toast(msg||'Link copied!');}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}else fallback();function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}}
+function btnText(el){var b=el.closest?el.closest('button,a'):null;return b?{el:b,text:(b.innerText||b.textContent||'').trim().toLowerCase()}:null;}
+function cardTitle(el){var n=el;for(var i=0;i<7&&n;i++){var h=n.querySelector?n.querySelector('h2,h3'):null;if(h)return h.textContent.trim();n=n.parentElement;}return '';}
+function modal(title,body){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(59,33,79,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:20px';o.innerHTML='<div style="background:#FFF8F0;color:#3B214F;max-width:480px;width:100%;border-radius:20px;padding:28px;font-family:\'Plus Jakarta Sans\',sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.3)"><h3 style="margin:0 0 12px;font-size:22px">'+title+'</h3><p style="margin:0 0 20px;line-height:1.6;font-size:15px">'+body+'</p><button style="background:#FF8FBE;color:#3B214F;border:0;border-radius:999px;padding:10px 24px;font-weight:700;cursor:pointer">Close</button></div>';o.addEventListener('click',function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove();});document.body.appendChild(o);}
+
+/* ---------- Builder ---------- */
+var rI=document.getElementById('recipientInput'),sI=document.getElementById('senderInput'),mI=document.getElementById('messageInput'),tS=document.getElementById('templateSelect');
+function builderData(){var sels=[].map.call(document.querySelectorAll('select'),function(s){return s.value;});return{recipient:rI?rI.value.trim():'',sender:sI?sI.value.trim():'',message:mI?mI.value.trim():'',template:tS?tS.value:'',selects:sels};}
+function applyTemplate(name){if(!tS||!name)return;var found=[].some.call(tS.options,function(o){return o.value===name;});if(!found){var o=document.createElement('option');o.value=name;o.textContent=name;tS.appendChild(o);}tS.value=name;var badge=document.getElementById('previewTemplateBadge');if(badge)badge.textContent=name;}
+function updateSubtitle(){if(!rI)return;var name=rI.value.trim()||'Friend';document.querySelectorAll('p').forEach(function(p){if(/live phone preview/.test(p.textContent))p.textContent='Every change updates '+name+'\u2019s live phone preview on the right.';});}
+if(rI){
+  try{var draft=JSON.parse(ls('birthoraDraft')||'null');if(draft){if(draft.recipient)rI.value=draft.recipient;if(draft.sender)sI.value=draft.sender;if(draft.message)mI.value=draft.message;if(draft.selects)document.querySelectorAll('select').forEach(function(s,i){if(draft.selects[i]!==undefined&&[].some.call(s.options,function(o){return o.value===draft.selects[i];}))s.value=draft.selects[i];});if(draft.template)applyTemplate(draft.template);}}catch(e){}
+  var q=new URLSearchParams(location.search).get('template')||ls('birthoraTemplate');
+  if(q)applyTemplate(q);
+  [rI,sI,mI].forEach(function(el){el.dispatchEvent(new Event('input',{bubbles:true}));});
+  if(tS)tS.dispatchEvent(new Event('change',{bubbles:true}));
+  updateSubtitle();
+  rI.addEventListener('input',updateSubtitle);
+}
+
+/* ---------- Surprise / Experience: show saved names ---------- */
+var saved=null;try{saved=JSON.parse(ls('birthoraPublished')||ls('birthoraDraft')||'null');}catch(e){}
+if(saved&&(saved.recipient||saved.sender)){
+  var rec=saved.recipient||'Sarah',sen=saved.sender||'Maya';
+  document.querySelectorAll('h1,h2').forEach(function(h){
+    if(/A surprise for/.test(h.textContent))h.textContent='A surprise for '+rec+' \u2014 Tap to open';
+    if(/Happy Birthday,/.test(h.textContent))h.textContent='Happy Birthday, '+rec+'!';
+  });
+  document.querySelectorAll('p,span').forEach(function(p){
+    if(/^For Sarah, from Maya$/.test(p.textContent.trim()))p.textContent='For '+rec+', from '+sen;
+    if(/Includes lit candles/.test(p.textContent)&&saved.message)p.textContent=saved.message+' \u2014 With love, '+sen;
+    if(/^Dear Sarah,$/.test(p.textContent.trim()))p.textContent='Dear '+rec+',';
+  });
+  document.title=document.title.replace('Sarah',rec);
+}
+var shareUrl=document.getElementById('shareUrlText');if(shareUrl)shareUrl.textContent=REAL;
+
+/* ---------- Pricing ---------- */
+var PLANS={Free:{m:0,y:0,desc:'Includes 3 active surprises, 5 photos each, free templates, standard music, and a Birthora link.'},Premium:{m:6.99,y:69.99,desc:'Includes unlimited surprises, 50 photos per surprise, all premium themes, custom music, no watermark, and password protection.'},Pro:{m:12.99,y:129.99,desc:'Includes everything in Premium, custom domain, view analytics, priority support, and team & event pages.'}};
+var billing='m',selectedPlan='Premium';
+function money(n){return '$'+n.toFixed(2);}
+function selectPlan(name,scroll){
+  if(!PLANS[name])return;selectedPlan=name;ls('birthoraPlan',name);
+  var price=PLANS[name][billing],per=billing==='m'?'/mo':'/yr',perLong=billing==='m'?'/month':'/year';
+  var sp=document.getElementById('summaryPrice'),td=document.getElementById('totalDue'),pay=document.getElementById('payBtn');
+  if(sp)sp.textContent=money(price)+per;
+  if(td)td.textContent=money(price);
+  if(pay)pay.textContent=price===0?'Start Free':'Pay '+money(price)+perLong;
+  document.querySelectorAll('h3').forEach(function(h){
+    if(/^BIRTHORA (Free|Premium|Pro)$/.test(h.textContent.trim())){h.textContent='BIRTHORA '+name;var d=h.parentElement.parentElement.querySelector('p');if(d)d.textContent=PLANS[name].desc;}
+  });
+  document.querySelectorAll('button').forEach(function(b){
+    var t=b.textContent.trim();
+    if(/^(Choose|Selected for Checkout|Start Free)/.test(t)){
+      var plan=t.indexOf('Pro')>-1?'Pro':(t.indexOf('Premium')>-1||t.indexOf('Selected')>-1?'Premium':'Free');
+      var card=b.closest('div');while(card&&!card.querySelector('h2'))card=card.parentElement;
+      if(card)card.style.outline=(plan===name)?'3px solid #FF8FBE':'';
+      if(plan===name&&t!=='Start Free')b.textContent='Selected for Checkout';
+      else if(t==='Selected for Checkout')b.textContent='Choose '+plan;
+    }
+  });
+  if(scroll){var sum=document.getElementById('summaryPrice');if(sum)sum.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+if(document.getElementById('summaryPrice')){
+  var qp=new URLSearchParams(location.search).get('plan');
+  selectPlan(qp&&PLANS[qp]?qp:(ls('birthoraPlan')||'Premium'),false);
+  ['monthlyBtn','yearlyBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){billing=(id==='yearlyBtn')?'y':'m';setTimeout(function(){selectPlan(selectedPlan,false);},0);});});
+}
+
+/* ---------- Click handling (capture: runs before old nav script) ---------- */
+document.addEventListener('click',function(e){
+  var info=btnText(e.target);if(!info)return;var b=info.el,t=info.text;
+  function stop(){e.preventDefault();e.stopPropagation();}
+  if(t.indexOf('use template')>-1){stop();var name=cardTitle(b);if(name)ls('birthoraTemplate',name);location.href='builder.html'+(name?'?template='+encodeURIComponent(name):'');}
+  else if(t.indexOf('save draft')>-1){stop();ls('birthoraDraft',JSON.stringify(builderData()));toast('Draft saved \u2713');}
+  else if(t.indexOf('publish')>-1){stop();var d=builderData();ls('birthoraDraft',JSON.stringify(d));ls('birthoraPublished',JSON.stringify(d));location.href='surprise.html';}
+  else if(t.indexOf('tap to open')>-1){stop();b.textContent='Opening your surprise \u2728';b.style.transform='scale(1.04)';b.style.transition='transform .35s';toast('Happy Birthday! \uD83C\uDF82');setTimeout(function(){location.href='experience.html';},650);}
+  else if(t.indexOf('share on whatsapp')>-1){stop();var who=saved&&saved.recipient?saved.recipient:'you';window.open('https://wa.me/?text='+encodeURIComponent('I made a birthday surprise for '+who+'! Open it here: '+REAL),'_blank');}
+  else if(t.indexOf('copy link')>-1||t.indexOf('link copied')>-1){stop();copyText(REAL,'Link copied!');var lab=document.getElementById('copyBtnLabel');if(lab){lab.textContent='Link copied!';setTimeout(function(){lab.textContent='Copy link';},2000);}}
+  else if(t==='edit'&&/dashboard/.test(location.pathname)){stop();location.href='builder.html';}
+  else if(t==='share'&&/dashboard/.test(location.pathname)){stop();copyText(REAL,'Surprise link copied!');}
+  else if(/^(choose premium|choose pro|start free|selected for checkout)$/.test(t)){
+    stop();var plan=t.indexOf('pro')>-1?'Pro':(t.indexOf('premium')>-1||t.indexOf('selected')>-1?'Premium':'Free');
+    if(document.getElementById('summaryPrice')){selectPlan(plan,true);toast(plan+' plan selected');}
+    else{ls('birthoraPlan',plan);location.href='pricing.html?plan='+plan;}
+  }
+  else if(t==='privacy'&&b.tagName==='A'){stop();modal('Privacy','BIRTHORA demo: your surprise details are saved only in your own browser (localStorage) on this device. Nothing is sent to a server, and recipients can open a shared surprise without an account.');}
+  else if(t==='terms'&&b.tagName==='A'){stop();modal('Terms','BIRTHORA is a design demo. Templates and sample content are for preview purposes; please only share surprises you have the right to share, and be kind \u2014 it is someone\u2019s birthday!');}
+},true);
+})();
+</script>
+<!-- /birthora-fix-v1 -->
+</body></html>
